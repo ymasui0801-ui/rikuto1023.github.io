@@ -2,296 +2,566 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b18">
-  <title>MY PROFILE | Cyber Space</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>MY PROFILE | Cyber Space</title>
 
-    html {
-      scroll-behavior: smooth;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    body {
-      background: #080b18;
-      color: #eaf6ff;
-      font-family: "Segoe UI", sans-serif;
-      overflow-x: hidden;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(#16baff0b 1px, transparent 1px),
-        linear-gradient(90deg, #16baff0b 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
-      z-index: -1;
-    }
+body {
+  background: #080b18;
+  color: #eaf6ff;
+  font-family: "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
 
-    header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      padding: 22px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #080b18dd;
-      backdrop-filter: blur(15px);
-      border-bottom: 1px solid #20cfff33;
-      z-index: 10;
-    }
+/* 背景グリッド */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(#16baff0b 1px, transparent 1px),
+    linear-gradient(90deg, #16baff0b 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: -2;
+}
 
-    .logo {
-      color: #39d9ff;
-      font-weight: bold;
-      letter-spacing: 3px;
-    }
+/* 背景ネオン */
+.ambient {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: .17;
+  pointer-events: none;
+  z-index: -1;
+  animation: ambientMove 12s ease-in-out infinite alternate;
+}
 
-    nav {
-      display: flex;
-      gap: 25px;
-    }
+.ambient.one {
+  background: #008cff;
+  top: -200px;
+  left: -150px;
+}
 
-    nav a {
-      color: #b8c9df;
-      text-decoration: none;
-      font-size: 13px;
-      transition: .3s;
-    }
+.ambient.two {
+  background: #8b35ff;
+  bottom: -200px;
+  right: -150px;
+  animation-delay: -6s;
+}
 
-    nav a:hover {
-      color: #39d9ff;
-      text-shadow: 0 0 12px #39d9ff;
-    }
+@keyframes ambientMove {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(100px, 80px) scale(1.3); }
+}
 
-    section {
-      padding: 110px 10%;
-      scroll-margin-top: 60px;
-    }
+/* 粒子 */
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
 
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #39d9ff;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #39d9ff;
+  animation: floatUp linear infinite;
+}
 
-    .tag {
-      color: #39d9ff;
-      border: 1px solid #39d9ff66;
-      padding: 8px 18px;
-      border-radius: 30px;
-      font-size: 12px;
-      letter-spacing: 3px;
-      margin-bottom: 25px;
-      box-shadow: 0 0 20px #39d9ff22;
-    }
+@keyframes floatUp {
+  from {
+    transform: translateY(105vh);
+    opacity: 0;
+  }
+  15% { opacity: .8; }
+  85% { opacity: .7; }
+  to {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
 
-    h1 {
-      font-size: clamp(42px, 8vw, 85px);
-      letter-spacing: 8px;
-      text-shadow: 0 0 30px #168dff99;
-    }
+/* ヘッダー */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #080b18dd;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid #20cfff33;
+  z-index: 10;
+  transition: .4s;
+}
 
-    h1 span {
-      color: #39d9ff;
-    }
+header.scrolled {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  background: #080b18f5;
+  box-shadow: 0 5px 30px #008cff15;
+}
 
-    .subtitle {
-      margin-top: 20px;
-      color: #91a8c4;
-      letter-spacing: 3px;
-    }
+.logo {
+  color: #39d9ff;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px #39d9ff88;
+}
 
-    .main-button {
-      display: inline-block;
-      margin-top: 40px;
-      padding: 15px 35px;
-      color: #080b18;
-      background: #39d9ff;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 5px;
-      box-shadow: 0 0 25px #39d9ff66;
-      transition: .3s;
-    }
+nav {
+  display: flex;
+  gap: 25px;
+}
 
-    .main-button:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 0 40px #39d9ff;
-    }
+nav a {
+  color: #b8c9df;
+  text-decoration: none;
+  font-size: 13px;
+  transition: .3s;
+  position: relative;
+}
 
-    .section-title {
-      color: #39d9ff;
-      font-size: 30px;
-      letter-spacing: 5px;
-      margin-bottom: 35px;
-    }
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #39d9ff;
+  box-shadow: 0 0 10px #39d9ff;
+  transition: width .3s;
+}
 
-    .card {
-      background: #111a2d;
-      border: 1px solid #39d9ff33;
-      padding: 35px;
-      border-radius: 12px;
-      box-shadow: 0 0 25px #008cff0c;
-      line-height: 2;
-    }
+nav a:hover {
+  color: #39d9ff;
+  text-shadow: 0 0 12px #39d9ff;
+}
 
-    .card p {
-      color: #b8c9df;
-    }
+nav a:hover::after {
+  width: 100%;
+}
 
-    .game-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 20px;
-    }
+/* セクション */
+section {
+  padding: 110px 10%;
+  scroll-margin-top: 60px;
+}
 
-    .game {
-      padding: 30px 20px;
-      text-align: center;
-      background: #111a2d;
-      border: 1px solid #39d9ff33;
-      border-radius: 10px;
-      transition: .3s;
-    }
+/* メイン */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
 
-    .game:hover {
-      transform: translateY(-5px);
-      border-color: #39d9ff;
-      box-shadow: 0 0 20px #39d9ff33;
-    }
+.tag {
+  color: #39d9ff;
+  border: 1px solid #39d9ff66;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+  box-shadow: 0 0 20px #39d9ff22;
+  animation: fadeDown 1s both;
+}
 
-    .game h3 {
-      color: #39d9ff;
-      margin-bottom: 10px;
-    }
+h1 {
+  font-size: clamp(42px, 8vw, 85px);
+  letter-spacing: 8px;
+  text-shadow: 0 0 30px #168dff99;
+  animation: titleEnter 1.2s cubic-bezier(.16,1,.3,1) both;
+}
 
-    .game p {
-      color: #91a8c4;
-      font-size: 14px;
-    }
+h1 span {
+  color: #39d9ff;
+  text-shadow: 0 0 25px #39d9ff99;
+}
 
-    .sns-link {
-      display: inline-block;
-      margin: 8px;
-      padding: 13px 25px;
-      color: #39d9ff;
-      border: 1px solid #39d9ff66;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: .3s;
-    }
+.subtitle {
+  margin-top: 20px;
+  color: #91a8c4;
+  letter-spacing: 3px;
+  min-height: 25px;
+  animation: fadeUp 1s .5s both;
+}
 
-    .sns-link:hover {
-      background: #39d9ff;
-      color: #080b18;
-      box-shadow: 0 0 20px #39d9ff66;
-    }
+.main-button {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 15px 35px;
+  color: #080b18;
+  background: #39d9ff;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+  box-shadow: 0 0 25px #39d9ff66;
+  transition: .35s cubic-bezier(.2,.8,.2,1);
+  animation: fadeUp 1s .8s both;
+}
 
-    footer {
-      padding: 30px;
-      text-align: center;
-      color: #62758f;
-      border-top: 1px solid #39d9ff22;
-      font-size: 12px;
-    }
+.main-button:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 0 45px #39d9ff;
+}
 
-    @media (max-width: 600px) {
-      header {
-        padding: 18px 5%;
-      }
+/* タイトル */
+.section-title {
+  color: #39d9ff;
+  font-size: 30px;
+  letter-spacing: 5px;
+  margin-bottom: 35px;
+  text-shadow: 0 0 15px #39d9ff44;
+}
 
-      nav {
-        gap: 12px;
-      }
+/* カード */
+.card {
+  background: linear-gradient(135deg, #111a2d, #0c1426);
+  border: 1px solid #39d9ff33;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 0 25px #008cff0c;
+  line-height: 2;
+  transition: transform .4s, border-color .4s, box-shadow .4s;
+  position: relative;
+  overflow: hidden;
+}
 
-      nav a {
-        font-size: 11px;
-      }
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #39d9ff0c, transparent);
+  transform: skewX(-20deg);
+  transition: left .8s;
+  pointer-events: none;
+}
 
-      section {
-        padding: 90px 7%;
-      }
+.card:hover::before {
+  left: 150%;
+}
 
-      h1 {
-        letter-spacing: 3px;
-      }
-    }
-  </style>
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #39d9ff88;
+  box-shadow: 0 10px 35px #008cff20;
+}
+
+.card h2 {
+  color: #39d9ff;
+}
+
+.card p {
+  color: #b8c9df;
+}
+
+/* ゲーム */
+.game-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.game {
+  padding: 30px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #111a2d, #0c1426);
+  border: 1px solid #39d9ff33;
+  border-radius: 10px;
+  transition: transform .4s, border-color .4s, box-shadow .4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.game:hover {
+  transform: translateY(-10px) scale(1.025);
+  border-color: #39d9ff;
+  box-shadow: 0 10px 35px #39d9ff22;
+}
+
+.game h3 {
+  color: #39d9ff;
+  margin-bottom: 10px;
+}
+
+.game p {
+  color: #91a8c4;
+  font-size: 14px;
+}
+
+/* SNS */
+.sns-link {
+  display: inline-block;
+  margin: 8px;
+  padding: 13px 25px;
+  color: #39d9ff;
+  border: 1px solid #39d9ff66;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.sns-link:hover {
+  background: #39d9ff;
+  color: #080b18;
+  box-shadow: 0 0 25px #39d9ff88;
+  transform: translateY(-4px);
+}
+
+/* スクロール登場 */
+.reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity .9s ease, transform .9s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.game:nth-child(2) {
+  transition-delay: .12s;
+}
+
+.game:nth-child(3) {
+  transition-delay: .24s;
+}
+
+/* フッター */
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #62758f;
+  border-top: 1px solid #39d9ff22;
+  font-size: 12px;
+}
+
+/* 登場アニメ */
+@keyframes titleEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.94);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* スマホ */
+@media (max-width: 600px) {
+  header {
+    padding: 18px 5%;
+  }
+
+  .logo {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 10px;
+  }
+
+  section {
+    padding: 90px 7%;
+  }
+
+  h1 {
+    letter-spacing: 3px;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+
+  .card {
+    padding: 25px;
+  }
+}
+
+/* 動きを減らす設定 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
+
 <body>
 
-  <header>
-    <div class="logo">MY PROFILE.</div>
-    <nav>
-      <a href="#home">HOME</a>
-      <a href="#about">ABOUT</a>
-      <a href="#games">GAMES</a>
-      <a href="#sns">SNS</a>
-    </nav>
-  </header>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+<div id="particles"></div>
 
-  <section class="hero" id="home">
-    <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
-    <h1>MY <span>PROFILE</span></h1>
-    <p class="subtitle">ENTER MY CYBER SPACE.</p>
-    <a href="#about" class="main-button">EXPLORE MORE →</a>
-  </section>
+<header id="header">
+  <div class="logo">MY PROFILE.</div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#games">GAMES</a>
+    <a href="#sns">SNS</a>
+  </nav>
+</header>
 
-  <section id="about">
-    <h2 class="section-title">01 / ABOUT</h2>
-    <div class="card">
-      <h2>hello</h2>
-      <p>mcid rikuto1023</p>
-      <p>rikuto1023</p>
-      <p>minecraft / roblox</p>
-      <p>game</p>
+<section class="hero" id="home">
+  <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
+  <h1>MY <span>PROFILE</span></h1>
+  <p class="subtitle">ENTER MY CYBER SPACE.</p>
+  <a href="#about" class="main-button">EXPLORE MORE →</a>
+</section>
+
+<section id="about">
+  <h2 class="section-title reveal">01 / ABOUT</h2>
+  <div class="card reveal">
+    <h2>hello</h2>
+    <p>mcid rikuto1023</p>
+    <p>rikuto1023</p>
+    <p>minecraft / roblox</p>
+    <p>game</p>
+  </div>
+</section>
+
+<section id="games">
+  <h2 class="section-title reveal">02 / GAMES</h2>
+  <div class="game-list">
+    <div class="game reveal">
+      <h3>GAME 01</h3>
+      <p>minecraft</p>
     </div>
-  </section>
-
-  <section id="games">
-    <h2 class="section-title">02 / GAMES</h2>
-    <div class="game-list">
-      <div class="game">
-        <h3>GAME 01</h3>
-        <p>minecraft</p>
-      </div>
-      <div class="game">
-        <h3>GAME 02</h3>
-        <p>roblox</p>
-      </div>
-      <div class="game">
-        <h3>GAME 03</h3>
-        <p>roblox rivals</p>
-      </div>
+    <div class="game reveal">
+      <h3>GAME 02</h3>
+      <p>roblox</p>
     </div>
-  </section>
-
-  <section id="sns">
-    <h2 class="section-title">03 / SNS</h2>
-    <div class="card">
-      <p>FOLLOW ME ON SOCIAL MEDIA.</p>
-      <a class="sns-link" href="#" target="_blank">X</a>
-      <a class="sns-link" href="#" target="_blank">YouTube</a>
-      <a class="sns-link" href="#" target="_blank">Discord</a>
+    <div class="game reveal">
+      <h3>GAME 03</h3>
+      <p>roblox rivals</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>
-    © 2026 MY PROFILE. ALL RIGHTS RESERVED.
-  </footer>
+<section id="sns">
+  <h2 class="section-title reveal">03 / SNS</h2>
+  <div class="card reveal">
+    <p>FOLLOW ME ON SOCIAL MEDIA.</p>
+    <a class="sns-link" href="#" target="_blank">X</a>
+    <a class="sns-link" href="#" target="_blank">YouTube</a>
+    <a class="sns-link" href="#" target="_blank">Discord</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 MY PROFILE. ALL RIGHTS RESERVED.
+</footer>
+
+<script>
+// スクロールでヘッダーを変化
+const header = document.getElementById("header");
+
+window.addEventListener("scroll", () => {
+  header.classList.toggle("scrolled", window.scrollY > 50);
+}, { passive: true });
+
+// スクロールで要素を表示
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+// 背景の光る粒子
+const particleArea = document.getElementById("particles");
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (!reducedMotion) {
+  for (let i = 0; i < 35; i++) {
+    const particle = document.createElement("div");
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration = (8 + Math.random() * 15) + "s";
+    particle.style.animationDelay = (-Math.random() * 20) + "s";
+    particle.style.opacity = Math.random() * 0.7 + 0.2;
+
+    particleArea.appendChild(particle);
+  }
+}
+</script>
 
 </body>
 </html>
